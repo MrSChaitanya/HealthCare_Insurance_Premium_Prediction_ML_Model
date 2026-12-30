@@ -29,6 +29,7 @@ HealthCare_Premium_Model/
 ├── premiums_young_with_gr.xlsx                  # Young customers + Genetical_Risk (20,096 rows)
 ├── premiums_rest.xlsx                           # Customers older than 25 (29,904 rows)
 ├── premiums_rest_with_gr.xlsx                   # Header-only placeholder (0 rows) - not used by any notebook
+├── visualizations/                              # Charts exported from the baseline notebook (PNG)
 ├── README.md                                    # Project documentation
 ```
 
@@ -140,6 +141,137 @@ The dataset is split on age: **young (≤ 25)** and **rest (> 25)**, so each gro
 - **XGBoost Regressor**, tuned with `RandomizedSearchCV` (3-fold CV, R² scoring).
 - Metrics: R², MSE, RMSE, and the share of **extreme errors** (customers over- or under-charged by more than 10%).
 - Best models and their scalers are saved with `joblib` for reuse.
+
+## 📊 Visualizations
+
+All charts below come from the baseline notebook, `ml_premium_prediction.ipynb`, and are saved in the `visualizations/` folder.
+
+### 1. Outlier detection (box plots)
+
+Box plots of the numeric columns exposed impossible ages (up to 356) and extreme incomes (up to 930 lakhs), which were cleaned before modelling.
+
+<p align="center">
+  <img src="visualizations/01_boxplot_age.png" alt="Age box plot" width="48%">
+  <img src="visualizations/02_boxplot_number_of_dependants.png" alt="Dependants box plot" width="48%">
+  <img src="visualizations/03_boxplot_income_lakhs.png" alt="Income box plot" width="48%">
+  <img src="visualizations/04_boxplot_annual_premium.png" alt="Premium box plot" width="48%">
+</p>
+
+### 2. Numeric distributions after cleaning
+
+![Histograms of numeric columns](visualizations/05_histograms_numeric_columns.png)
+
+### 3. Numeric features vs. annual premium
+
+![Scatter plots of age, income and dependants vs premium](visualizations/06_scatter_numeric_vs_premium.png)
+
+### 4. Categorical distributions
+
+![Gender distribution](visualizations/07_gender_distribution.png)
+
+![Percentage distribution of all categorical columns](visualizations/08_categorical_distributions.png)
+
+### 5. Income level vs. insurance plan
+
+<p align="center">
+  <img src="visualizations/09_income_vs_plan_stacked_bar.png" alt="Income vs plan stacked bar" width="48%">
+  <img src="visualizations/10_income_vs_plan_heatmap.png" alt="Income vs plan heatmap" width="48%">
+</p>
+
+### 6. Correlation heatmap
+
+![Correlation heatmap of all features](visualizations/11_correlation_heatmap.png)
+
+### 7. Model insights
+
+<p align="center">
+  <img src="visualizations/12_linear_regression_coefficients.png" alt="Linear Regression coefficients" width="48%">
+  <img src="visualizations/13_xgboost_feature_importance.png" alt="XGBoost feature importance" width="48%">
+</p>
+
+### 8. Error analysis
+
+Distribution of prediction errors (as a percentage of the actual premium) for the tuned XGBoost model on the full dataset:
+
+![Distribution of residuals](visualizations/14_residual_distribution.png)
+
+The extreme-error customers (off by more than 10%) turned out to be almost all aged 25 or under. This finding led to the age-based segmentation:
+
+![Age of customers with extreme errors](visualizations/15_extreme_errors_age_distribution.png)
+
+<details>
+<summary><b>Extreme errors vs. overall, by feature (17 charts)</b></summary>
+
+
+**age**
+
+![Extreme errors vs overall: age](visualizations/16_error_dist_01_age.png)
+
+**number_of_dependants**
+
+![Extreme errors vs overall: number_of_dependants](visualizations/16_error_dist_02_number_of_dependants.png)
+
+**income_lakhs**
+
+![Extreme errors vs overall: income_lakhs](visualizations/16_error_dist_03_income_lakhs.png)
+
+**insurance_plan**
+
+![Extreme errors vs overall: insurance_plan](visualizations/16_error_dist_04_insurance_plan.png)
+
+**normalized_risk_score**
+
+![Extreme errors vs overall: normalized_risk_score](visualizations/16_error_dist_05_normalized_risk_score.png)
+
+**gender_Male**
+
+![Extreme errors vs overall: gender_Male](visualizations/16_error_dist_06_gender_Male.png)
+
+**region_Northwest**
+
+![Extreme errors vs overall: region_Northwest](visualizations/16_error_dist_07_region_Northwest.png)
+
+**region_Southeast**
+
+![Extreme errors vs overall: region_Southeast](visualizations/16_error_dist_08_region_Southeast.png)
+
+**region_Southwest**
+
+![Extreme errors vs overall: region_Southwest](visualizations/16_error_dist_09_region_Southwest.png)
+
+**marital_status_Unmarried**
+
+![Extreme errors vs overall: marital_status_Unmarried](visualizations/16_error_dist_10_marital_status_Unmarried.png)
+
+**bmi_category_Obesity**
+
+![Extreme errors vs overall: bmi_category_Obesity](visualizations/16_error_dist_11_bmi_category_Obesity.png)
+
+**bmi_category_Overweight**
+
+![Extreme errors vs overall: bmi_category_Overweight](visualizations/16_error_dist_12_bmi_category_Overweight.png)
+
+**bmi_category_Underweight**
+
+![Extreme errors vs overall: bmi_category_Underweight](visualizations/16_error_dist_13_bmi_category_Underweight.png)
+
+**smoking_status_Occasional**
+
+![Extreme errors vs overall: smoking_status_Occasional](visualizations/16_error_dist_14_smoking_status_Occasional.png)
+
+**smoking_status_Regular**
+
+![Extreme errors vs overall: smoking_status_Regular](visualizations/16_error_dist_15_smoking_status_Regular.png)
+
+**employment_status_Salaried**
+
+![Extreme errors vs overall: employment_status_Salaried](visualizations/16_error_dist_16_employment_status_Salaried.png)
+
+**employment_status_Self-Employed**
+
+![Extreme errors vs overall: employment_status_Self-Employed](visualizations/16_error_dist_17_employment_status_Self-Employed.png)
+
+</details>
 
 ## 📈 Results
 
